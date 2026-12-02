@@ -1,0 +1,123 @@
+\section{External Validation and Baselines}\label{sec:external}
+
+\subsection{Controlled baselines}
+On the declared endpoint, each of B, C and D produced 144/144 correct informative answers over six paired worlds. C and D agreed on status and value on all 144 aligned requests. The p95 elapsed query times were 13.325 ms for B, 13.160 ms for C, and 10.283 ms for D. Retained procedure-store sizes summed across worlds were 73,728, 884,736 and 73,728 bytes, respectively. C retained 12 times as many bytes as D under this storage accounting. The timers include the work of the measured implementations, which use different storage mechanisms and checks.
+
+Arm A uses DuckDB with its SQLite scanner and the separate DuckDB source. Its SQL joins the CRM and ERP records with a tenant and day predicate. A and D returned the same observed values on all 24 common cases, four in each reserved world. A's setup records two schema assertions and one join assertion per world. The p95 was 1.869 ms for A and 8.459 ms for D on these common cases. A's query timer follows its separately recorded per-world \texttt{LOAD} and \texttt{ATTACH} setup, and its query is supplied explicitly. D's timer includes typed semantic routing and associated checks after runner construction. A's SQL uses a day predicate in a direct join, while D explicitly ranks the latest version per key. Result equality on the observed fixture does not establish equivalence under arbitrary temporal histories. This is a scoped comparison of known queries, with no transfer of the measured speed ratio to autonomous discovery. Figure~\ref{fig:baselines} preserves the two timing populations.
+
+\figfull{08-baselines}{p95 comparison by scope. Left panel shows p95 over the 24 common two-source cases for A--D. Right panel shows p95 over 144 declared structured cases for B--D. Units are milliseconds. Arm A excludes its separate SQL setup time. Source: paired world and federation records, C17--C18.}{baselines}
+
+\subsection{F01 and published datasets}
+F01 compared released Valentine and UDL under a frozen eligibility definition \cite{valentine,valdata}. The comparable 32-row numeric join endpoint contained four annotated eligible links from ChEMBL, a single family. C and D each recovered four true positives with no false positives, for micro F1 of 1.00. The preselected Levenshtein Jaccard recovered one, for F1 of 0.40, and COMA hybrid recovered two, for F1 of 0.667. Similarity Flooding selected no links on these four cases, for F1 zero. The frozen minimum was two families, leaving the decision \texttt{INCONCLUSIVE} and between-family uncertainty unavailable. This endpoint did not exercise mobile-graph navigation. Outside the shared UDL scope, COMA hybrid scored 0.9328 exact micro F1 on the 25 scorable 32-row official correspondence cases. That separate reference illustrates why results from the restricted join subset cannot be generalized to overall schema alignment. The F01 benchmark inventory, exclusions, weaker modes, and failures are preserved under its original manifest.
+
+The ME01 PROJ task uses version 9.5.1 from a verified conda-forge package \cite{proj}. A local, row-checked copy suppresses foreign-key declarations while preserving primary keys. The 40 eligible declared FK-to-PK tasks had an explicit reference to the parent primary-key columns in their declared order and at least three distinct, fully non-null child tuples in the ordered SQL sample of up to twelve per task. The matcher receives the child tuples and their arity. A table qualifies as a candidate if its primary key has that arity and contains every supplied tuple in primary-key order. The oracle is the original declared target table. All 24 unique predictions were correct (24/24), giving 24/40 unique recoveries (60\% recall over the eligible tasks). The declared target was present among the candidates in all 40/40 eligible tasks. Sixteen cases were ambiguous. Unannotated pairs have no false label. This measures bounded declared-target recovery and leaves arbitrary mappings and source authority outside scope. The historical F02-P01 snapshot and expected digest were unavailable. Its frozen decision stays \texttt{BLOCKED}. The ME01 validation is a distinct acquisition and task.
+
+NYC TLC validation uses January 2024 yellow taxi trip data, the official zone lookup and the published field definitions \cite{tlc}. The acquired trip file contains 2,964,624 rows and 260 distinct pickup location identifiers. The study loads the zone lookup into SQLite and evaluates selected zone aggregates against the original Parquet trip source. The oracle is a separate SQL query joining the two original files at the documented location key. All 20 requested aggregates matched. This is a known-mapping result on a public dataset. The PROJ copy and the TLC lookup preparation are offline benchmark preparation. The primary online semantic executor does not bulk-replicate its records into a centralized vector or data store.
+
+\section{Polymorphic Database Assessment}\label{sec:dbp}
+
+\subsection{Paired outcome and interpretation}
+With coverage as the endpoint, the six world-specific differences C minus D were all zero. The archived descriptive bootstrap interval is $[0,0]$ because resampling six zeros yields a degenerate distribution. The interval provides no equivalence test or estimate of between-topology variation. The study did not preregister an equivalence margin or sample a population of independent business topologies. Both architectures used the same declared semantics and connector behavior. The decision remains \texttt{DBP\_SPECIFIC = NON\_SUPPORTATO}. Performance trade-offs remain conditional on the measured implementations and their extra verification and storage work.
+
+\subsection{Measured native operations}
+The separate profiling phase instrumented original traversal, verification, workspace activation and release, initial persistence, checkpointing, serialization and dependency scanning. It ran 20 indexed queries per method and depth, with reuse. Each route condition had one planning search and one checkpoint. Stored call counters identify each wrapper's denominator. For example, at depth seven C records 0.307 ms of traversal, 9.664 ms inclusive verification, 0.019 ms of workspace activation and 22.337 ms of initial persistence. Serialization and dependency scan are approximately 0.153 and 0.247 ms. D records about 0.099 and 0.129 ms for its serialization and dependency scan, respectively. A zero or absent native entry for D reflects an operation that is outside D's native path.
+
+The inclusive wrappers overlap with their callees. Navigation includes traversal and workspace work. Certification includes native verification. Checkpointing can include serialization. Their totals cannot be added to form an exclusive cost breakdown. Figure~\ref{fig:profile} shows selected wrappers for this reason. Extra graph proof operations, interpreter overhead, backend persistence, adapters, and I/O can each affect elapsed time. The experiment cannot assign all overhead to the abstract polymorphic data model. The accompanying Native Dioscuroi Components and Controls supplement documents the pinned revisions, operation-level counters and denominators for the three evidence cohorts.
+
+\figfull{09-profile}{Native profiling at path depths 2, 4 and 7, with 20 queries per method and depth. The left panel shows C's inclusive native verification and initial persistence totals. The right panel shows measured common serialization and dependency-scan totals for C and D. Separate panels have separate scales. Wrapped calls can overlap. Source: ME01 native profile, C19.}{profile}
+
+\subsection{Historical continuity without a discovery credit}
+The first ME01 historical launch failed to read a storage format with the comparison runtime. The original R3 code and fixture were replayed with DuckDB 2.0.0, using the original historical-runtime path. For each of C and D the initial 60 requests included 36/36 exact nominal responses and 38/44 correct global definitives. The C trace records genuine E04 graph operations and E06 workspace calls. Both arms recorded zero newly considered ASLE actions, zero obtained confirmations and zero requests. This replay is operational evidence for the original components. It does not show that they actively discovered new mappings during this replay or changed the earlier global qualification decision.
+
+\section{Semantic Identifiability and Negative Findings}\label{sec:ident}
+
+\subsection{Conditional invariants and indistinguishable worlds}
+Let $x$ be an authorized snapshot and let $\mathcal{H}(x,q)$ denote the full family of interpretations admissible under a declared mapping and the query contract. Interpretations include the eligible source routes and their permitted meanings. For a terminal value $a$ and explicit outcome equivalence, a conditional invariant claim is
+\begin{equation}
+ \mathcal{H}(x,q)\ne\varnothing
+ \quad\land\quad
+ \forall h\in\mathcal{H}(x,q),\quad g(q,x,h)=a.
+ \label{eq:inv}
+\end{equation}
+Applying the mathematical statement to a real interpretation requires that interpretation to be represented in the declared family. A certificate further requires valid authorizations, a coherent snapshot, and successful enumeration and evaluation of the full family within its stated scope. In the fixed fixtures the adapter checks column presence against a declared edge and version and the receipt marks agreement among the executed routes. Its \texttt{coherent} field records that agreement. Connectors open separate sessions, and no global snapshot transaction or live cross-source consistency check was exercised. Search is bounded by seven edges and 128 expanded states, and a detected work-budget exhaustion fails closed. The finite family claim requires enumeration without truncation within the declared scope. An enumeration stopping with no additional discovered route cannot establish semantic completeness. A finite catalog can be complete for the declared fixture while omitting plausible meanings in the environment. This is why the evidence supports an invariant relative to assumptions, in the spirit of certain answers \cite{fagin}.
+
+Let $W$ be uniform on two worlds $w_1,w_2$ with identical authorized observations $O(w_1)=O(w_2)=o$ and disjoint sets $A_1,A_2$ of correct definitive answers. A possibly randomized decision rule receives only $o$ and emits an answer $\widehat{a}$ or abstains. Let $D$ be the event that it emits a definitive answer. The output law is identical in both worlds, so conditioning on $D$ preserves the equal world weights whenever $\Pr(D\mid O=o)>0$. Then
+\begin{equation}
+ \Pr(\widehat{a}\in A_W\mid O=o,D)
+ =\tfrac12\sum_{j=1}^2\Pr(\widehat{a}\in A_j\mid O=o,D)
+ \leq \tfrac12 .
+ \label{eq:identifiability-bound}
+\end{equation}
+Abstention lowers the unconditional probability of emitting a wrong answer by reducing coverage. An always-abstaining rule has zero coverage and undefined conditional precision. ME01 retains the concrete pair. The two observed outputs were 99 against external labels 99 and 100, so one of the two definitives was correct. Fixture aliases sharing one source do not supply independent provenance.
+
+\figfull{11-identifiability}{Constructive identifiability limit in ME01. The same accessible observations yield the same computed output 99, while the two retained external labels are 99 and 100. The figure illustrates the conditional impossibility result and the observed 1/2 outcome. Source: security and external-oracle records, C22.}{identifiability}
+
+A computation can be internally coherent under its assumptions while its answer is externally wrong. Provenance identifies a route and observations. Integrity binds artifacts to specified bytes where they are hashed. Authorization determines what may be observed and returned. Reproducibility checks whether a defined result reappears. None establishes external truth by itself.
+
+\subsection{Global metric and historical decisions}
+The frozen descriptive global aggregate pools correct and definitive counts from D structured, language and the indistinguishable pair, respectively:
+\begin{equation}
+ \widehat{p}_{\mathrm{global}} = \frac{144+155+1}{144+191+2}
+ = \frac{300}{337} \approx 89.02\% .
+ \label{eq:descriptive-global}
+\end{equation}
+This value misses the 99\% target. The structured and language cohorts reuse worlds and the constructed pair has deliberately selected labels. The aggregate gives neither an independent-request confidence interval nor a precision estimate for an industrial query mix. The nominal score on supplied mappings answers a separate question. The $\geq90\%$ initial configurational cost reduction remains inconclusive because the main arms receive supplied assertions and the legacy replay is a single world. There is also no general relationship-precision qualification based on the bounded unique PROJ recovery.
+
+\begin{table}[tbp]\centering
+\caption{Historical global precision and decisions under the original protocols. Denominators and eligibility differ across studies. These values do not form a comparable longitudinal improvement series. Source: archived decision files and C27--C29.}\label{tab:history}
+\small\begin{tabular}{@{}lrl@{}}\toprule
+Study & Definitive precision & Disposition\\\midrule
+E08 & 88.64\% & Bounded laboratory PASS, field NO-GO\\
+E09 & 87.74\% & FAIL\\
+E09-R & 86.58\% & FAIL\\
+E09-R2 & 86.69\% & FAIL\\
+E09-R3 & 86.73\% & FAIL\\
+ME01 & 89.02\% & Descriptive global gate FAIL\\\bottomrule
+\end{tabular}\end{table}
+
+E01--E07 are exploratory studies of structured representations, discovery, validation, adaptive investigation, memory, plasticity and interoperability. Their local handoff and reports preserve positive and negative outcomes. In E04, adaptive investigation reduced service SQL accesses from 3,944 to 2,948 against the fixed-order comparator while increasing errors from 11 to 21, a cost-quality trade-off under that original protocol. E08 is the original substrate integration experiment with a bounded laboratory pass and a failed field gate. Each E09 revision retains its original FAIL verdict. Table~\ref{tab:history} provides context, and Figure~\ref{fig:campaigns} separates the later external and editorial statuses. X01 and X02 could not be located or verified in the reviewed custody. No result or precedence claim in this article is assigned to them. The ME01 identifiability evidence is evaluated on its own.
+
+\figfull{12-campaigns}{Disposition map for the archived campaign chain. Exploratory, laboratory, external and blocked decisions are shown with their own labels. The grouping is documentary and conveys no common performance axis. Source: E08--ME01 decisions and F01 project register, C27--C29.}{campaigns}
+
+\section{Security and Research Applications}\label{sec:security}
+
+\subsection{Local operational controls}
+Seventeen of seventeen local operational checks passed. They exercised lookup from the declared catalog, tenant and field handling, revocation, corrected-record and unaffected-point checks following a declared SQLite revision, cache segregation, conflict behavior and injected timeout, unavailability and schema cases. Two of these operational outcomes can agree with their fixture checks while the external indistinguishable pair remains one-of-two correct. No unauthorized protected read was observed in the local test. All 36 language guest cases lacked a protected-read trace (Section~\ref{sec:nl}). The tested boundary covers local fixtures, a dedicated Unix socket and a loopback model server. The revision check applied the new SQLite descriptor version before reinitialization. Concurrent queries and source updates, revocation during a query, side-channel leakage, geographic WAN behavior, remote failover and distributed segregation and policy consistency remain unqualified.
+
+\subsection{Three recorded demonstrations}
+The demonstrations used synthetic records held in local physical sources. All three invocations returned results with traces. The recorded Enterprise Data Explorer result also gives a direct example of intent failure.
+
+\paragraph{Automotive Traceability.} The structured point request uses customer~7, day~20, and target delivery in world~101. The route is CRM (SQLite), ERP (DuckDB), MES (SQLite), WMS (Parquet through DuckDB), SCM (PostgreSQL), QMS (JSON through DuckDB), and DMS (DuckDB). It returns the identifier $[59]$. The receipt records version~1 for each of the seven edges, row returns, and logical result bytes. With mappings supplied this is a multistep execution example (Figure~\ref{fig:auto}).
+
+\figfull{03-automotive}{Archived world 101 Automotive Traceability invocation. The customer key traverses seven traced physical edges and returns delivery 59 at day 20. The units are synthetic identifiers and a fixture day. Source: demo receipt, C25.}{auto}
+
+\paragraph{Supply Chain Explorer.} The archived CLI request uses lot~7, day~20, and target vehicle. The PLM SQLite route returns $[18]$ and a version~1 trace. The supplementary interface requests vehicles, components, suppliers and deliveries from a lot, using the frozen executor. The archived single-path receipt and the supplementary interface have separate roles. The fixture lacks a commercial product bill of materials.
+
+\paragraph{Enterprise Data Explorer.} The actual question asks which inspection relates to the vehicle and component trail for customer~16. The model emitted a point plan starting at vehicle~16, targeting inspection, at day~20. The successful execution of that plan traversed MES, WMS, SCM and QMS and returned $[49]$, with version~1 trace entries and a recorded model interval. It answers the emitted plan. The recorded input named a different start role. This example shows why an execution receipt and valid typed grammar do not certify natural-language alignment. No new demonstration was generated for this article.
+
+\section{Threats to Validity}\label{sec:validity}
+\paragraph{Internal validity.} One machine, one file per physical volume, shared caches and ordered samples restrict causal interpretation. Cold and warm paths coexist. Connector and residual timing are instrumented wall-time categories rather than exclusive CPU measures. Simulated source estimates depend on fixed row width, equal source allocation, skew assumptions and a simple access model. Its local holdout uses medians at an intermediate physical size. There is no independent large-scale calibration.
+
+\paragraph{External validity.} The six synthetic worlds share a generative topology. Primary mappings are supplied, which narrows configuration and discovery conclusions. The language corpus uses generated paraphrase families and a fixed domain vocabulary. Local file/Unix-socket access supplies no evidence about geographic networks, operational tenancy, production policy or exabyte storage. Public datasets expand domain coverage only for the specified SQL aggregation and numeric relation-recovery tasks.
+
+\paragraph{Construct validity.} Field-presence trace checks do not imply truth or cryptographic integrity across connector calls. Selectivity, bytes stored, logical result bytes and physical traffic represent different quantities. A uses explicit SQL and a different setup than the semantic arms, while F01's direct matcher and ME01's routing operate on different tasks. The inclusive C wrapper timings do not estimate the exclusive cost of polymorphism. The observer-limited invariant requires complete admissible interpretations under its stated scope.
+
+\paragraph{Statistical conclusion validity.} Paired worlds are few and structurally related. Repeated keys and paraphrases are nested within fixtures and families. The degenerate paired bootstrap describes the six observed world differences. The empirical quartile display does not establish confidence for another physical run. The two-world ambiguity construction deliberately differs from an enterprise prevalence sample. No aggregate is assigned an independent-sample confidence guarantee.
+
+\paragraph{Reproducibility and replication.} The archived computation, assumptions, commits and manifest hashes support local checking. Access restrictions apply to some raw inputs, oracle data, release source and weights. Same-host replay verifies 48/48 tuples on designated fields in one selected world. The simulated reviewer reports document AI-assisted internal editorial scrutiny. Independent scientific replication and external peer review remain pending.
+
+\section{Discussion and Conclusions}\label{sec:conclusions}
+H1 met its frozen p95 ratio criterion on the single-host, bounded indexed lookup fixture with declared mappings. Connector scan times rose sharply on a separate endpoint. H2 has scoped evidence for heterogeneous reads, descriptor processing and virtual execution. Its modeled source times use a local fit, and physical exabyte access, broad interoperability, autonomous mapping and general language interpretation remain unqualified. The mixed-cohort global score fell below its target. H3 showed observed C--D agreement within the tested worlds and no DBP-specific advantage. The Enterprise demonstration retained a concrete intent failure.
+
+The principal contribution is the experimental separation of orchestration cost from source access and scan cost in an integrated layer. The observed accuracy and overhead estimates describe the declared-mapping regimes only. No general theorem of database independence or constant-time access follows from the volume sweep. A logical exabyte model remains an extrapolative scenario from a much smaller physical calibration. The research-edition candidate is a lab-stage artifact. The internal estimate is TRL~4 for the tested integrated components, following the general laboratory validation concept \cite{trl}. Field readiness and E10 readiness are \texttt{NO-GO}, and independent replication is \texttt{PENDING}.
+
+\section{Artifact Availability}\label{sec:artifacts}
+
+The local candidate for Research Edition 1.0 and the PUB01 manuscript source package are distinct artifacts. The latter includes LaTeX, BibTeX, vector figures, reduced plot data, an editorial derivation script, a claim matrix and the archived evidence map. The original v0.8 and the full v1.0 delivery remain preserved byte for byte in local custody. ME01 supplies frozen outcomes, input definitions, code, the original scale and release manifests, benchmark scripts, model and software identities, per-case records and exact output verification. The editorial record documents archival analysis, revisions and graphics.
+
+The fixed Dioscuroi E04 and E06 revisions and the E09-R3 delivery revision are listed in the artifact supplement with full digests. The evidence inventory maps familiar case files to their SHA-256 values. ME01 documents the protected datasets and exact dependencies, original orchestrator, scoped replay command, and demonstrated clean installation of the local core. The public dataset acquisition script pins identifiers and leaves the input files out of the source archive. Raw TLC/PROJ and Valentine data, oracle snapshots, runtime binaries, Qwen weights, and historical source whose redistribution is still unconfirmed remain in custody. The source archive builds the article with the distributed vector figures and does not require the protected data. The analysis script can re-derive figures' reduced data when supplied the authorized local corpus.
+
+The \href{https://github.com/alessiomattoccia1-sys/universal-database-layer}{public GitHub repository} contains the UDL core, the manuscript, vector figures and LaTeX source. The manuscript retains pending authorship, affiliation and license metadata. The independent ME01 custody materials and historical native adapter remain separate. The Zenodo deposit remains \texttt{NOT\_EXECUTED}, with no DOI assigned. The scoped same-host replay remains distinct from independent replication.
+
+\paragraph{Editorial disclosure.} AI tools assisted with drafting, revision and simulated internal scientific review. The manuscript, its disclosures and authorship metadata are pending author approval.
+

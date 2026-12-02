@@ -1,0 +1,235 @@
+\begin{thebibliography}{10}
+
+\bibitem{sheth}
+Amit~P. Sheth and James~A. Larson.
+\newblock Federated database systems for managing distributed, heterogeneous,
+  and autonomous databases.
+\newblock {\em ACM Computing Surveys}, 22(3):183--236, 1990.
+\newblock \href{https://doi.org/10.1145/96602.96604}{DOI
+  \nolinkurl{10.1145/96602.96604}}.
+
+\bibitem{selinger}
+Patricia~Griffiths Selinger, Morton~M. Astrahan, Donald~D. Chamberlin,
+  Raymond~A. Lorie, and Thomas~G. Price.
+\newblock Access path selection in a relational database management system.
+\newblock In {\em ACM SIGMOD International Conference on Management of Data},
+  pages 23--34, 1979.
+\newblock \href{https://doi.org/10.1145/582095.582099}{DOI
+  \nolinkurl{10.1145/582095.582099}}.
+
+\bibitem{garlic}
+Laura~M. Haas, Donald Kossmann, Edward~L. Wimmers, and Jun Yang.
+\newblock Optimizing queries across diverse data sources.
+\newblock In {\em 23rd International Conference on Very Large Data Bases},
+  pages 276--285, 1997.
+\newblock \href{https://www.vldb.org/conf/1997/P276.PDF}{Authoritative record}.
+
+\bibitem{tukwila}
+Zachary~G. Ives, Daniela Florescu, Marc Friedman, Alon Levy, and Daniel~S.
+  Weld.
+\newblock An adaptive query execution system for data integration.
+\newblock In {\em ACM SIGMOD International Conference on Management of Data},
+  pages 299--310, 1999.
+\newblock \href{https://doi.org/10.1145/304182.304209}{DOI
+  \nolinkurl{10.1145/304182.304209}}.
+
+\bibitem{presto}
+Raghav Sethi, Martin Traverso, Dain Sundstrom, David Phillips, Wenlei Xie,
+  Yutian Sun, Nezih Yigitbasi, Haozhun Jin, Eric Hwang, Nileema Shingte, and
+  Christopher Berner.
+\newblock {Presto}: {SQL} on everything.
+\newblock In {\em 35th IEEE International Conference on Data Engineering
+  (ICDE)}, pages 1802--1813, 2019.
+\newblock \href{https://doi.org/10.1109/ICDE.2019.00196}{DOI
+  \nolinkurl{10.1109/ICDE.2019.00196}}.
+
+\bibitem{dremel}
+Sergey Melnik, Andrey Gubarev, Jing~Jing Long, Geoffrey Romer, Shiva
+  Shivakumar, Matt Tolton, and Theo Vassilakis.
+\newblock Dremel: Interactive analysis of web-scale datasets.
+\newblock {\em Proceedings of the VLDB Endowment}, 3(1--2):330--339, 2010.
+\newblock \href{https://doi.org/10.14778/1920841.1920886}{DOI
+  \nolinkurl{10.14778/1920841.1920886}}.
+
+\bibitem{duckdb}
+Mark Raasveldt and Hannes M{\"u}hleisen.
+\newblock {DuckDB}: An embeddable analytical database.
+\newblock In {\em ACM SIGMOD International Conference on Management of Data},
+  pages 1981--1984, 2019.
+\newblock \href{https://doi.org/10.1145/3299869.3320212}{DOI
+  \nolinkurl{10.1145/3299869.3320212}}.
+
+\bibitem{duckext}
+{DuckDB Project}.
+\newblock {SQLite} extension.
+\newblock Official technical documentation.
+\newblock
+  \href{https://duckdb.org/docs/1.4/core_extensions/sqlite}{Authoritative
+  record}, accessed 2 December 2026.
+
+\bibitem{lenzerini}
+Maurizio Lenzerini.
+\newblock Data integration: A theoretical perspective.
+\newblock In {\em ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database
+  Systems}, pages 233--246, 2002.
+\newblock \href{https://doi.org/10.1145/543613.543644}{DOI
+  \nolinkurl{10.1145/543613.543644}}.
+
+\bibitem{rahm}
+Erhard Rahm and Philip~A. Bernstein.
+\newblock A survey of approaches to automatic schema matching.
+\newblock {\em The VLDB Journal}, 10(4):334--350, 2001.
+\newblock \href{https://doi.org/10.1007/s007780100057}{DOI
+  \nolinkurl{10.1007/s007780100057}}.
+
+\bibitem{valentine}
+Christos Koutras, George Siachamis, Andra Ionescu, Kyriakos Psarakis, Jerry
+  Brons, Marios Fragkoulis, Christoph Lofi, Angela Bonifati, and Asterios
+  Katsifodimos.
+\newblock Valentine: Evaluating matching techniques for dataset discovery.
+\newblock In {\em 37th IEEE International Conference on Data Engineering
+  (ICDE)}, pages 468--479, 2021.
+\newblock \href{https://doi.org/10.1109/ICDE51399.2021.00047}{DOI
+  \nolinkurl{10.1109/ICDE51399.2021.00047}}.
+
+\bibitem{dataspaces}
+Michael Franklin, Alon Halevy, and David Maier.
+\newblock From databases to dataspaces: A new abstraction for information
+  management.
+\newblock {\em ACM SIGMOD Record}, 34(4):27--33, 2005.
+\newblock \href{https://doi.org/10.1145/1107499.1107502}{DOI
+  \nolinkurl{10.1145/1107499.1107502}}.
+
+\bibitem{active}
+Sunita Sarawagi and Anuradha Bhamidipaty.
+\newblock Interactive deduplication using active learning.
+\newblock In {\em Eighth ACM SIGKDD International Conference on Knowledge
+  Discovery and Data Mining}, pages 269--278, 2002.
+\newblock \href{https://doi.org/10.1145/775047.775087}{DOI
+  \nolinkurl{10.1145/775047.775087}}.
+
+\bibitem{ontop}
+Diego Calvanese, Benjamin Cogrel, Sarah Komla-Ebri, Roman Kontchakov, Davide
+  Lanti, Martin Rezk, Mariano Rodriguez-Muro, and Guohui Xiao.
+\newblock Ontop: Answering {SPARQL} queries over relational databases.
+\newblock {\em Semantic Web}, 8(3):471--487, 2017.
+\newblock \href{https://doi.org/10.3233/SW-160217}{DOI
+  \nolinkurl{10.3233/SW-160217}}.
+
+\bibitem{dllite}
+Diego Calvanese, Giuseppe De~Giacomo, Domenico Lembo, Maurizio Lenzerini, and
+  Riccardo Rosati.
+\newblock Tractable reasoning and efficient query answering in description
+  logics: The {DL-Lite} family.
+\newblock {\em Journal of Automated Reasoning}, 39:385--429, 2007.
+\newblock \href{https://doi.org/10.1007/s10817-007-9078-x}{DOI
+  \nolinkurl{10.1007/s10817-007-9078-x}}.
+
+\bibitem{kg}
+Aidan Hogan, Eva Blomqvist, Michael Cochez, Claudia {d'Amato}, Gerard de~Melo,
+  Claudio Gutierrez, Sabrina Kirrane, Jos{\'e}~Emilio Labra~Gayo, Roberto
+  Navigli, Sebastian Neumaier, Axel-Cyrille Ngonga~Ngomo, et~al.
+\newblock Knowledge graphs.
+\newblock {\em ACM Computing Surveys}, 54(4):71:1--71:37, 2021.
+\newblock \href{https://doi.org/10.1145/3447772}{DOI
+  \nolinkurl{10.1145/3447772}}.
+
+\bibitem{fagin}
+Ronald Fagin, Phokion~G. Kolaitis, Ren{\'e}e~J. Miller, and Lucian Popa.
+\newblock Data exchange: Semantics and query answering.
+\newblock {\em Theoretical Computer Science}, 336(1):89--124, 2005.
+\newblock \href{https://doi.org/10.1016/j.tcs.2004.10.033}{DOI
+  \nolinkurl{10.1016/j.tcs.2004.10.033}}.
+
+\bibitem{provenance}
+Peter Buneman, Sanjeev Khanna, and Wang-Chiew Tan.
+\newblock Why and where: A characterization of data provenance.
+\newblock In {\em Database Theory (ICDT 2001)}, pages 316--330. Springer, 2001.
+\newblock \href{https://doi.org/10.1007/3-540-44503-X_20}{DOI
+  \nolinkurl{10.1007/3-540-44503-X_20}}.
+
+\bibitem{chat80}
+David H.~D. Warren and Fernando C.~N. Pereira.
+\newblock An efficient easily adaptable system for interpreting natural
+  language queries.
+\newblock {\em American Journal of Computational Linguistics},
+  8(3--4):110--122, 1982.
+\newblock \href{https://aclanthology.org/J82-3002/}{Authoritative record}.
+
+\bibitem{spider}
+Tao Yu, Rui Zhang, Kai Yang, Michihiro Yasunaga, Dongxu Wang, Zifan Li, James
+  Ma, Irene Li, Qingning Yao, Shanelle Roman, Zilin Zhang, and Dragomir Radev.
+\newblock Spider: A large-scale human-labeled dataset for complex and
+  cross-domain semantic parsing and text-to-{SQL} task.
+\newblock In {\em Proceedings of EMNLP}, pages 3911--3921, 2018.
+\newblock \href{https://doi.org/10.18653/v1/D18-1425}{DOI
+  \nolinkurl{10.18653/v1/D18-1425}}.
+
+\bibitem{ratsql}
+Bailin Wang, Richard Shin, Xiaodong Liu, Oleksandr Polozov, and Matthew
+  Richardson.
+\newblock {RAT-SQL}: Relation-aware schema encoding and linking for
+  text-to-{SQL} parsers.
+\newblock In {\em Proceedings of the 58th Annual Meeting of the Association for
+  Computational Linguistics}, pages 7567--7578, 2020.
+\newblock \href{https://doi.org/10.18653/v1/2020.acl-main.677}{DOI
+  \nolinkurl{10.18653/v1/2020.acl-main.677}}.
+
+\bibitem{bird}
+Jinyang Li, Binyuan Hui, Ge~Qu, Jiaxi Yang, Binhua Li, Bowen Li, Bailin Wang,
+  Bowen Qin, Rongyu Cao, Ruiying Geng, et~al.
+\newblock Can {LLM} already serve as a database interface? a big bench for
+  large-scale database grounded text-to-{SQL}s.
+\newblock In {\em Advances in Neural Information Processing Systems 36,
+  Datasets and Benchmarks}, pages 42330--42357, 2023.
+\newblock \href{https://doi.org/10.52202/075280-1835}{DOI
+  \nolinkurl{10.52202/075280-1835}}.
+
+\bibitem{qwen}
+An~Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen Yu, et~al.
+\newblock {Qwen2.5} technical report.
+\newblock arXiv:2412.15115, 2024.
+\newblock \href{https://doi.org/10.48550/arXiv.2412.15115}{DOI
+  \nolinkurl{10.48550/arXiv.2412.15115}}.
+
+\bibitem{qwencard}
+{Qwen}.
+\newblock {Qwen2.5 3B Instruct GGUF}.
+\newblock Official model card.
+\newblock
+  \href{https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/blob/7dabda4d13d513e3e842b20f0d435c732f172cbe/README.md}{Pinned
+  model card}, accessed 2 December 2026.
+
+\bibitem{valdata}
+Christos Koutras, Georgios Siachamis, Andra Ionescu, Kyriakos Psarakis, Jerry
+  Brons, Marios Fragkoulis, Christoph Lofi, Angela Bonifati, and Asterios
+  Katsifodimos.
+\newblock Valentine datasets.
+\newblock Zenodo dataset record 5084605, 2021.
+\newblock \href{https://doi.org/10.5281/zenodo.5084605}{DOI
+  \nolinkurl{10.5281/zenodo.5084605}}.
+
+\bibitem{proj}
+{OSGeo PROJ contributors}.
+\newblock {PROJ} resource files and database.
+\newblock Official project documentation.
+\newblock \href{https://proj.org/en/9.5/resource_files.html}{PROJ 9.5.1
+  documentation}, accessed 2 December 2026.
+
+\bibitem{tlc}
+{New York City Taxi and Limousine Commission}.
+\newblock {TLC} trip record data.
+\newblock Official trip-data and data-dictionary portal, January 2024 yellow
+  taxi release.
+\newblock
+  \href{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}{Authoritative
+  record}, accessed 2 December 2026.
+
+\bibitem{trl}
+{NASA Earth Science Technology Office}.
+\newblock Technology readiness levels.
+\newblock Official software and hardware definitions.
+\newblock \href{https://esto.nasa.gov/trl/}{Authoritative record}, accessed 2
+  December 2026.
+
+\end{thebibliography}
