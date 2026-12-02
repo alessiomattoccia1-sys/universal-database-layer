@@ -7,7 +7,7 @@
 
 UDL compiles typed questions against declared relationships and executes constrained reads at heterogeneous sources. This research release includes the original UDL core and the scientific article.
 
-- [Scientific article v1.2](paper/UDL_articolo_scientifico_v1.2.pdf) · [LaTeX source](paper/UDL_articolo_scientifico_v1.2.tex) · [Build the paper](paper/README_BUILD.md)
+- [Scientific article v1.3](paper/UDL_articolo_scientifico_v1.3.pdf) · [LaTeX source](paper/UDL_articolo_scientifico_v1.3.tex) · [Build the paper](paper/README_BUILD.md)
 - [Install the core](INSTALL.md) · [Architecture](ARCHITECTURE.md) · [Demonstrations](udl/demos/README.md)
 - [Benchmark evidence](evidence/README.md) · [Reproducibility](REPRODUCIBILITY.md) · [Integrity manifest](MANIFEST.sha256) · [Citation](CITATION.cff)
 

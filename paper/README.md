@@ -1,6 +1,6 @@
 # Scientific article
 
-[PDF v1.2](UDL_articolo_scientifico_v1.2.pdf) · [LaTeX v1.2](UDL_articolo_scientifico_v1.2.tex) · [Build instructions](README_BUILD.md) · [v1.1 archive](UDL_articolo_scientifico_v1.1.pdf)
+[PDF v1.3](UDL_articolo_scientifico_v1.3.pdf) · [LaTeX v1.3](UDL_articolo_scientifico_v1.3.tex) · [Build instructions](README_BUILD.md) · [v1.2 archive](UDL_articolo_scientifico_v1.2.pdf) · [v1.1 archive](UDL_articolo_scientifico_v1.1.pdf)
 
 **Universal Database Layer — From Gigabytes to Virtual Exabytes**
 

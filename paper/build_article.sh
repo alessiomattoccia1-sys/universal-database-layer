@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
 
-version=${1:-1.2}
+version=${1:-1.3}
 case "$version" in
-    1.1|1.2) ;;
+    1.1|1.2|1.3) ;;
     *) printf 'Unsupported manuscript version: %s\n' "$version" >&2; exit 64 ;;
 esac
 stem="UDL_articolo_scientifico_v$version"
