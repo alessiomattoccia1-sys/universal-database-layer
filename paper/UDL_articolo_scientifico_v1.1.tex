@@ -25,6 +25,10 @@
 \includegraphics[width=.98\linewidth]{figures/#1.pdf}
 \caption{#2}\label{fig:#3}\end{figure}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\UDLRepoUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer}
+\newcommand{\UDLCodeUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer/tree/main/udl}
+\newcommand{\UDLTeXUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer/tree/main/paper}
+\newcommand{\UDLTeXFileUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer/blob/main/paper/UDL_articolo_scientifico_v1.1.tex}
 \begin{document}
 \begin{center}
 {\small\textsc{Research Edition 1.0 --- 2026}\par}
@@ -37,6 +41,13 @@
 Physical Benchmarks and Calibrated Simulation\par}
 \vspace{6pt}
 {\small Author and affiliation metadata pending approval\par}
+\vspace{2pt}
+{\small
+\href{\UDLRepoUrl}{\underline{GitHub repository}}
+\enspace\ensuremath{\cdot}\enspace
+\href{\UDLCodeUrl}{\underline{UDL source code}}
+\enspace\ensuremath{\cdot}\enspace
+\href{\UDLTeXUrl}{\underline{LaTeX source}}\par}
 \end{center}
 \begin{abstract}
 Organizations need to trace facts across autonomous systems with different storage interfaces, mappings, and access policies. We evaluate a Universal Database Layer (\udl) that compiles typed intentions against declared relationships and executes constrained reads at the sources. A frozen single-host campaign varied physical volume, catalog size, and route depth on separate axes. For bounded indexed lookups, a 100.078-fold increase in stored bytes to 11.395 GB yielded an observed p95 wall-time residual ratio of 0.751, below the preregistered ceiling of 2.0. Median traced scan time increased 356.03-fold. These measurements do not establish an asymptotic or causal scaling law. The separate catalog experiment included 1,000 physical SQLite files and used one admitted edge. A virtual harness enumerated up to 100,000 sources and one million descriptors at a modeled logical 1 EB. The fit clipped the indexed source-cost growth coefficient to zero, and projected service times come from the model. The polymorphic and indexed conventional configurations had identical nominal coverage in six paired worlds. On 300 generated language requests, 155/191 definitive outputs were correct (81.15\%) and nominal informative coverage was 155/216 (71.76\%). The descriptive mixed-cohort global precision of 300/337 (89.02\%) fell below the 99\% target. The study supports a bounded selective-access feasibility claim with declared mappings. Autonomous general integration, a polymorphic advantage, physical exabyte operation, and field readiness remain unqualified.
