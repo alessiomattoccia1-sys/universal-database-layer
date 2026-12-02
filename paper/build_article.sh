@@ -1,7 +1,12 @@
 #!/bin/sh
 set -eu
 
-stem=UDL_articolo_scientifico_v1.1
+version=${1:-1.2}
+case "$version" in
+    1.1|1.2) ;;
+    *) printf 'Unsupported manuscript version: %s\n' "$version" >&2; exit 64 ;;
+esac
+stem="UDL_articolo_scientifico_v$version"
 mkdir -p build/tex
 
 if [ -n "${TECTONIC:-}" ]; then

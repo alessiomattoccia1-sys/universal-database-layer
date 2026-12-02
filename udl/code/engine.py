@@ -1,4 +1,6 @@
-"""ME01 orchestration over the released E09-R3 navigation and source contracts."""
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
+"""UDL orchestration over conventional or authorized native navigation."""
 from collections import Counter, defaultdict, deque
 from contextlib import closing
 from dataclasses import dataclass, field
@@ -11,7 +13,7 @@ import time
 from types import SimpleNamespace
 
 import duckdb
-from e08_navigation import Navigation
+from udl_navigation import navigation_for
 
 
 def digest(value):
@@ -159,9 +161,14 @@ class Layer:
         if method in ('B','C','D'):
             begin=time.perf_counter()
             fingerprint=digest([(x['id'],x['source_type'],x['target_type']) for x in self.edges.values()])
-            self.nav=Navigation(self.work/(fingerprint+'.sqlite'),
-                                {'sources': list(self.edges.values()),'policy_epoch':sources.policy.epoch},
-                                'C' if method=='C' else 'D',self.stats)
+            navigation = navigation_for(method)
+            suffix = '.sqlite' if method == 'C' else '.conventional.sqlite'
+            self.nav = navigation(
+                self.work / (fingerprint + suffix),
+                {'sources': list(self.edges.values()), 'policy_epoch': sources.policy.epoch},
+                'C' if method == 'C' else 'D',
+                self.stats,
+            )
             self.timings['persistence_and_index_s']=time.perf_counter()-begin
         self.complete=complete
 

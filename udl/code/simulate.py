@@ -1,3 +1,5 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Parametric backend using the same describe/read contract as physical connectors."""
 import math
 import time

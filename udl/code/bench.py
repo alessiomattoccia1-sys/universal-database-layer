@@ -1,3 +1,5 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Frozen experimental worker. Reference answers are unavailable in this process."""
 from collections import Counter
 import errno
@@ -26,9 +28,9 @@ def read(path):
     return json.loads(Path(path).read_text())
 
 
-def runner(world, work, method='D'):
-    path=BANK/f'world{world}'
-    src=Sources(path,Policy(),PG)
+def runner(world, work, method='D', *, banks=BANK, postgres=PG):
+    path = Path(banks) / f'world{world}'
+    src = Sources(path, Policy(), postgres)
     layer=Layer(read(path/'catalog.json'),src,work/f'{world}-{method}',method,complete=True)
     return src,layer
 

@@ -1,3 +1,5 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Physical catalog and allocation sweeps."""
 import json
 from pathlib import Path

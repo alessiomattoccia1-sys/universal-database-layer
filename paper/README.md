@@ -1,5 +1,13 @@
-# Manuscript v1.1
+# Scientific article
 
-Read the [PDF](UDL_articolo_scientifico_v1.1.pdf), follow the [build instructions](README_BUILD.md), or open the [repository overview](../README.md).
+[PDF v1.2](UDL_articolo_scientifico_v1.2.pdf) · [LaTeX v1.2](UDL_articolo_scientifico_v1.2.tex) · [Build instructions](README_BUILD.md) · [v1.1 archive](UDL_articolo_scientifico_v1.1.pdf)
 
-The bundled reduced figure data covers the plotted series, panel labels and the illustrated automotive route. The research custody contains the frozen raw observations and experimental oracles.
+**Universal Database Layer — From Gigabytes to Virtual Exabytes**
+
+Selective Semantic Access across Heterogeneous Sources: Physical Benchmarks and Calibrated Simulation
+
+Alessio Mattoccia · Independent Researcher
+
+Research Edition 1.0 — 2026
+
+© 2026 Alessio Mattoccia. The article, original LaTeX and original figures are licensed under [CC BY 4.0](LICENSE), except where otherwise indicated. The UDL software has its [separate Apache 2.0 license](../LICENSE). The reduced figure data covers the plotted series, panel labels and illustrated automotive route. Frozen raw observations and experimental oracles remain in the research custody.

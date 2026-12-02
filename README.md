@@ -3,15 +3,21 @@
 ## From Gigabytes to Virtual Exabytes
 
 **Selective Semantic Access across Heterogeneous Sources: Physical Benchmarks and Calibrated Simulation**  
-Research Edition 1.0 — 2026
+**Research Edition 1.0 — 2026** · Alessio Mattoccia, Independent Researcher
 
-UDL evaluates selective semantic access across heterogeneous sources. ME01 measured indexed lookups on physical files up to 11.395 GB. Exabyte scale is a logical scenario in a calibrated simulation.
+UDL compiles typed questions against declared relationships and executes constrained reads at heterogeneous sources. This research release includes the original UDL core and the scientific article.
 
-- [Manuscript v1.1](paper/UDL_articolo_scientifico_v1.1.pdf) and [LaTeX source](paper/UDL_articolo_scientifico_v1.1.tex)
-- [Build the paper](paper/README_BUILD.md) and [generate the figures](paper/supplementary_material/make_figures.py)
-- [UDL core source and setup](udl/README.md)
-- [BibTeX citation draft](CITATION.bib) and [file integrity](MANIFEST.sha256)
+- [Scientific article v1.2](paper/UDL_articolo_scientifico_v1.2.pdf) · [LaTeX source](paper/UDL_articolo_scientifico_v1.2.tex) · [Build the paper](paper/README_BUILD.md)
+- [Install the core](INSTALL.md) · [Architecture](ARCHITECTURE.md) · [Demonstrations](udl/demos/README.md)
+- [Benchmark evidence](evidence/README.md) · [Reproducibility](REPRODUCIBILITY.md) · [Integrity manifest](MANIFEST.sha256) · [Citation](CITATION.cff)
 
 ![UDL architecture for the constrained ME01 workload](paper/architecture.png)
 
-The runtime depends on an independently supplied, authorized historical adapter. This release shares the core source, research demo entry points and publication assets. Copyright remains with the rights holders. No additional reuse license accompanies this publication.
+| ME01 evidence | Scope |
+|---|---|
+| Physical measurements | Bounded indexed lookups on files up to 11.395 GB. The observed p95 layer residual ratio was 0.751 as stored bytes grew 100.078-fold. Median traced scans grew 356.03-fold. The separate 1,000-file SQLite catalog test used one admitted edge. |
+| Calibrated simulation | 21 virtual scenarios up to a modeled logical 1 EB, 100,000 sources and one million descriptors. Source service times come from the model. |
+| Negative findings | The descriptive global precision was 300/337 (89.02%) against a 99% target. The experiment did not support a DBP-specific advantage or general autonomous integration. Independent replication is pending. |
+| Laboratory maturity | Internal estimate TRL 4 for the tested components. Field and E10 readiness remain NO-GO. |
+
+The conventional B and D software paths install independently. Reproducing the historical C arm requires separately authorized components. The software is [Apache-2.0](LICENSE). The article, original LaTeX and original figures are [CC BY 4.0](paper/LICENSE). [License scopes and exclusions](LICENSING.md)

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "udl-research-core"
+version = "1.0.0"
+description = "Universal Database Layer, Research Edition 1.0"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Alessio Mattoccia"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["duckdb==1.4.4", "psycopg[binary]==3.2.13"]
+
+[project.urls]
+Repository = "https://github.com/alessiomattoccia1-sys/universal-database-layer"
+Paper = "https://github.com/alessiomattoccia1-sys/universal-database-layer/blob/main/paper/UDL_articolo_scientifico_v1.2.pdf"
+
+[tool.setuptools]
+package-dir = {"" = "udl/code"}
+py-modules = ["bench", "engine", "external", "fixture", "language", "scale", "simulate", "udl_navigation"]

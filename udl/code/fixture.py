@@ -1,3 +1,5 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Deterministic independent local infrastructure and corpus materialization."""
 from collections import Counter
 import hashlib

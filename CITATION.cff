@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Use this citation for the software. Use the preferred citation for the scientific article."
+title: "Universal Database Layer — Research Edition 1.0"
+type: software
+authors:
+  - family-names: Mattoccia
+    given-names: Alessio
+    affiliation: Independent Researcher
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/alessiomattoccia1-sys/universal-database-layer"
+preferred-citation:
+  type: generic
+  title: "Universal Database Layer — From Gigabytes to Virtual Exabytes — Selective Semantic Access across Heterogeneous Sources: Physical Benchmarks and Calibrated Simulation"
+  authors:
+    - family-names: Mattoccia
+      given-names: Alessio
+      affiliation: Independent Researcher
+  year: 2026
+  version: "1.2"
+  url: "https://github.com/alessiomattoccia1-sys/universal-database-layer/blob/main/paper/UDL_articolo_scientifico_v1.2.pdf"

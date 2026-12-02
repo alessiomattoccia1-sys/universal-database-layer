@@ -1,3 +1,5 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Deterministic vector figures from the derived editorial archive."""
 import json
 import math

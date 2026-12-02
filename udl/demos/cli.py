@@ -1,14 +1,16 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Three research demos backed by the same measured Layer."""
 import argparse
 import json
 from pathlib import Path
-from bench import runner
+from bench import BANK, PG, runner
 from language import local_model,interpret
 
 
-def execute(name,world,work,text=None,key=7):
+def execute(name,world,work,text=None,key=7, *, banks=BANK, postgres=PG):
     flow={'automotive':('customer','delivery'),'supply':('lot','vehicle')}
-    connector,layer=runner(world,work)
+    connector,layer=runner(world,work,banks=banks,postgres=postgres)
     model_info=None
     try:
         if name=='enterprise':
@@ -32,7 +34,9 @@ if __name__=='__main__':
     p.add_argument('--key',type=int,default=7)
     p.add_argument('--text')
     p.add_argument('--work',type=Path,required=True)
+    p.add_argument('--banks', type=Path, default=BANK)
+    p.add_argument('--postgres', default=PG, help='Connection string for the isolated fixture')
     opt=p.parse_args()
     opt.work.mkdir(exist_ok=True,parents=True)
-    print(json.dumps(execute(opt.application,opt.world,opt.work,opt.text,opt.key),indent=2))
+    print(json.dumps(execute(opt.application,opt.world,opt.work,opt.text,opt.key,banks=opt.banks,postgres=opt.postgres),indent=2))
 

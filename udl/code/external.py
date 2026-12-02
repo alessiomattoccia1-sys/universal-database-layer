@@ -1,3 +1,5 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Independent public assets and explicitly bounded relation recovery."""
 from collections import defaultdict
 import csv

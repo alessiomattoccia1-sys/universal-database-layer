@@ -1,3 +1,5 @@
+# Copyright 2026 Alessio Mattoccia
+# SPDX-License-Identifier: Apache-2.0
 """Local model to allowlisted intention. Database values never enter prompts."""
 from contextlib import contextmanager
 import json
