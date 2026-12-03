@@ -1,0 +1,137 @@
+{
+  "DBP_SPECIFIC": {
+    "comparison": {
+      "bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "mean_delta": 0.0,
+      "per_world": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worlds": 6
+    },
+    "limits": "paired declared synthetic scope; inclusive profiling components overlap",
+    "status": "NON_SUPPORTATO"
+  },
+  "E10_READINESS": "NO-GO",
+  "EXABYTE_SIMULATION_RESULT": {
+    "evidence": {
+      "calibration": {
+        "holdout_bytes": 455647232,
+        "indexed_log_penalty_s": 0,
+        "indexed_ref_s": 2.041715197265148e-05,
+        "point_holdout": {
+          "absolute_relative_error": 0.10614814067309147,
+          "measured_s": 1.845788210630417e-05,
+          "predicted_s": 2.041715197265148e-05
+        },
+        "reference_bytes": 113860608,
+        "scan_bytes_per_s": 1146414243.0805242,
+        "scan_fixed_s": 0,
+        "scan_holdout": {
+          "absolute_relative_error": 0.015231002622611864,
+          "measured_s": 0.3914914589840919,
+          "predicted_s": 0.3974542664226087
+        }
+      },
+      "correct": 21,
+      "max_logical_bytes": 1000000000000000000,
+      "max_virtual_sources": 100000,
+      "max_virtual_structures": 1000000,
+      "p_states": {
+        "OK": 21
+      },
+      "scenarios": 21
+    },
+    "limits": "single host, local calibration, simulated latency and capacity",
+    "status": "EXECUTED_CALIBRATED_MODEL_ONLY"
+  },
+  "FIELD_READINESS": {
+    "limits": "local lab scopes only",
+    "status": "NO-GO"
+  },
+  "GLOBAL_RELIABILITY": {
+    "descriptive_micro": 0.8902077151335311,
+    "global_definitives": 337,
+    "global_definitives_correct": 300,
+    "limits": "structured and language worlds overlap; includes both external-truth possibilities",
+    "status": "FAIL",
+    "target": 0.99
+  },
+  "HETEROGENEOUS_INTEROPERABILITY": {
+    "database_engines": [
+      "SQLite",
+      "DuckDB",
+      "PostgreSQL"
+    ],
+    "formats_via_duckdb": [
+      "Parquet",
+      "JSON"
+    ],
+    "limits": "read paths only across all three engines; SQLite revision exercised separately",
+    "observed_D_calls": {
+      "duckdb": 96,
+      "json": 72,
+      "parquet": 72,
+      "postgres": 96,
+      "sqlite": 168
+    },
+    "status": "PARTIAL"
+  },
+  "INDEPENDENT_REPLICATION": {
+    "same_host": {
+      "cases": 48,
+      "exact": 48
+    },
+    "status": "PENDING"
+  },
+  "PHYSICAL_SCALABILITY": {
+    "evidence": {
+      "catalogs": {
+        "catalog-100": 100,
+        "catalog-1000": 1000,
+        "catalog-32": 32,
+        "catalog-350": 350,
+        "catalog-500": 500
+      },
+      "maximum_bytes": 11394953216,
+      "point_correct": 612,
+      "point_count": 612,
+      "point_end_to_end_p95_ratio": 0.6146962896665052,
+      "point_layer_p95_ratio": 0.7514084608654475,
+      "scan_correct": 12,
+      "scan_count": 12,
+      "scans_p50_ratio": 356.02608228432604
+    },
+    "status": "SELECTIVE_GATE_PASS"
+  },
+  "TRL_ESTIMATED": {
+    "limits": "circoscritto ai componenti integrati e verificati in laboratorio",
+    "status": 4
+  },
+  "UNIVERSAL_LAYER_FEASIBILITY": {
+    "limits": "declared semantic scope, no broad unknown-schema or exabyte field qualification",
+    "status": "SUPPORTED_ONLY_FOR_BOUNDED_SELECTIVE_ACCESS"
+  },
+  "custody_sha256": {
+    "DECISION.json": "0a4692e9e3ebe405fe6abee0c61b90bd34566b52a591b26714505543fea561f3",
+    "F1.sha256": "16ec093480e2dce76f58791f817272c158a118c55269d6de6c9ca1ff5e95cf44",
+    "MANIFEST.sha256": "d73f4c726b8031dcccd7660c440f38f8d0377f475169ccf6089f3984a20fc765"
+  },
+  "evidence_scope": "First-party aggregate ME01 results; frozen input data and per-request evidence excluded.",
+  "historical": {
+    "F01": "INCONCLUSIVE",
+    "F02-P01": "BLOCKED",
+    "integration": "PASS_CIRCOSCRITTO",
+    "qualification": "FAIL",
+    "revision_1": "FAIL",
+    "revision_2": "FAIL",
+    "revision_3": "FAIL"
+  }
+}
