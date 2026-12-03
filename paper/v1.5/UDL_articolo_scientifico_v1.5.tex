@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,graphicx}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Universal Database Layer \textemdash\ From Gigabytes to Virtual Exabytes \textemdash\ Selective Semantic Access across Heterogeneous Sources: Physical Benchmarks and Calibrated Simulation},
+  pdfauthor={Alessio Mattoccia},
+  pdfsubject={Research Edition 1.0 \textemdash\ 2026},
+  pdfinfo={Affiliation={Independent Researcher}, Copyright={\textcopyright\ 2026 Alessio Mattoccia}, License={CC BY 4.0}, ManuscriptVersion={1.5}, CorrespondingAuthor={alessiomattoccia1@gmail.com}},
+  pdfkeywords={federation, semantic integration, selective access, reproducibility}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Universal Database Layer}
+\fancyhead[R]{\small Scientific manuscript v1.5}
+\fancyfoot[L]{\small UDL \quad|\quad CC BY 4.0}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.10}
+\newcommand{\udl}{\textsc{UDL}}
+\newcommand{\figfull}[3]{\begin{figure}[tbp]\centering
+\includegraphics[width=.98\linewidth]{figures/#1.pdf}
+\caption{#2}\label{fig:#3}\end{figure}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\UDLRepoUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer}
+\newcommand{\UDLCodeUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer/tree/main/udl}
+\newcommand{\UDLTeXUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer/tree/main/paper}
+\newcommand{\UDLTeXFileUrl}{https://github.com/alessiomattoccia1-sys/universal-database-layer/blob/udl-manuscript-v1.5/paper/v1.5/UDL_articolo_scientifico_v1.5.tex}
+\newcommand{\UDLVersionsUrl}{https://doi.org/10.5281/zenodo.24756550}
+\begin{document}
+\begin{center}
+{\small\textsc{Research Edition 1.0 --- 2026}\par}
+\vspace{7pt}
+{\LARGE\bfseries Universal Database Layer\par}
+\vspace{4pt}
+{\Large From Gigabytes to Virtual Exabytes\par}
+\vspace{5pt}
+{\normalsize Selective Semantic Access across Heterogeneous Sources:\\
+Physical Benchmarks and Calibrated Simulation\par}
+\vspace{6pt}
+{\small Alessio Mattoccia \enspace\ensuremath{\cdot}\enspace Independent Researcher\\[-1pt]
+Corresponding author: \href{mailto:alessiomattoccia1@gmail.com}{\underline{alessiomattoccia1@gmail.com}}\par}
+{\small
+\href{\UDLRepoUrl}{\underline{GitHub repository}}
+\enspace\ensuremath{\cdot}\enspace
+\href{\UDLCodeUrl}{\underline{UDL source code}}
+\enspace\ensuremath{\cdot}\enspace
+\href{\UDLTeXUrl}{\underline{LaTeX source}}\par}
+% Fit the added contact line within the original front-matter height.
+\vspace{-9pt}
+\end{center}
+\begin{abstract}
+Organizations need to trace facts across autonomous systems with different storage interfaces, mappings, and access policies. We evaluate a Universal Database Layer (\udl) that compiles typed intentions against declared relationships and executes constrained reads at the sources. A frozen single-host campaign varied physical volume, catalog size, and route depth on separate axes. For bounded indexed lookups, a 100.078-fold increase in stored bytes to 11.395 GB yielded an observed p95 wall-time residual ratio of 0.751, below the preregistered ceiling of 2.0. Median traced scan time increased 356.03-fold. These measurements do not establish an asymptotic or causal scaling law. The separate catalog experiment included 1,000 physical SQLite files and used one admitted edge. A virtual harness enumerated up to 100,000 sources and one million descriptors at a modeled logical 1 EB. The fit clipped the indexed source-cost growth coefficient to zero, and projected service times come from the model. The polymorphic and indexed conventional configurations had identical nominal coverage in six paired worlds. On 300 generated language requests, 155/191 definitive outputs were correct (81.15\%) and nominal informative coverage was 155/216 (71.76\%). The descriptive mixed-cohort global precision of 300/337 (89.02\%) fell below the 99\% target. The study supports a bounded selective-access feasibility claim with declared mappings. Autonomous general integration, a polymorphic advantage, physical exabyte operation, and field readiness remain unqualified.
+\end{abstract}
+\noindent\textbf{Keywords:} data integration, query federation, semantic routing, selective access, reproducibility
+\input{sections/01-foundations}
+\input{sections/02-evaluation}
+\input{sections/03-discussion}
+\input{references.bbl}
+\end{document}
+

@@ -1,0 +1,171 @@
+{
+  "by_volume": [
+    {
+      "bytes": 113860608,
+      "layer_p95_s": 0.0003550001420080662,
+      "scan_p50_s": 0.09620891697704792
+    },
+    {
+      "bytes": 455647232,
+      "layer_p95_s": 0.00028337491676211357,
+      "scan_p50_s": 0.3914914589840919
+    },
+    {
+      "bytes": 1139236864,
+      "layer_p95_s": 0.00025104102678596973,
+      "scan_p50_s": 0.9906292909290642
+    },
+    {
+      "bytes": 11394953216,
+      "layer_p95_s": 0.0002667501103132963,
+      "scan_p50_s": 34.252883792156354
+    }
+  ],
+  "clipped_lookups": 0,
+  "global_descriptive": [
+    300,
+    337
+  ],
+  "indistinguishable_definitive": [
+    1,
+    2
+  ],
+  "language_definitive": [
+    155,
+    191
+  ],
+  "largest_catalog": {
+    "admitted_edges": 1,
+    "databases": 1000,
+    "lookups": 36,
+    "source_reads": 36
+  },
+  "lookup_correct": [
+    612,
+    612
+  ],
+  "maximum_bytes": 11394953216,
+  "minimum_bytes": 113860608,
+  "paired_structured": {
+    "101": {
+      "B": [
+        24,
+        24
+      ],
+      "C": [
+        24,
+        24
+      ],
+      "D": [
+        24,
+        24
+      ]
+    },
+    "103": {
+      "B": [
+        24,
+        24
+      ],
+      "C": [
+        24,
+        24
+      ],
+      "D": [
+        24,
+        24
+      ]
+    },
+    "109": {
+      "B": [
+        24,
+        24
+      ],
+      "C": [
+        24,
+        24
+      ],
+      "D": [
+        24,
+        24
+      ]
+    },
+    "113": {
+      "B": [
+        24,
+        24
+      ],
+      "C": [
+        24,
+        24
+      ],
+      "D": [
+        24,
+        24
+      ]
+    },
+    "127": {
+      "B": [
+        24,
+        24
+      ],
+      "C": [
+        24,
+        24
+      ],
+      "D": [
+        24,
+        24
+      ]
+    },
+    "131": {
+      "B": [
+        24,
+        24
+      ],
+      "C": [
+        24,
+        24
+      ],
+      "D": [
+        24,
+        24
+      ]
+    }
+  },
+  "physical_layer_p95_ratio": 0.7514084608654475,
+  "physical_scan_p50_ratio": 356.02608228432604,
+  "physical_volume_ratio": 100.0780991438233,
+  "scan_correct": [
+    12,
+    12
+  ],
+  "simulation": {
+    "calibration": {
+      "holdout_bytes": 455647232,
+      "indexed_log_penalty_s": 0,
+      "indexed_ref_s": 2.041715197265148e-05,
+      "point_holdout": {
+        "absolute_relative_error": 0.10614814067309147,
+        "measured_s": 1.845788210630417e-05,
+        "predicted_s": 2.041715197265148e-05
+      },
+      "reference_bytes": 113860608,
+      "scan_bytes_per_s": 1146414243.0805242,
+      "scan_fixed_s": 0,
+      "scan_holdout": {
+        "absolute_relative_error": 0.015231002622611864,
+        "measured_s": 0.3914914589840919,
+        "predicted_s": 0.3974542664226087
+      }
+    },
+    "count": 21,
+    "maximum_descriptors": 1000000,
+    "maximum_logical_bytes": 1000000000000000000,
+    "maximum_sources": 100000
+  },
+  "structured_D_definitive": [
+    144,
+    144
+  ],
+  "verified_manifest_files": 338
+}

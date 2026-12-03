@@ -1,0 +1,84 @@
+{
+  "campaign": "UDL-ME01",
+  "editorial_note": "Scope extract and original digests only. This file is not the frozen experiment configuration.",
+  "original_file_sha256": {
+    "F1.sha256": "16ec093480e2dce76f58791f817272c158a118c55269d6de6c9ca1ff5e95cf44",
+    "FROZEN_CONFIG.json": "f60d142311a4e72f1822b12fb48304cb06eb0c2cbf4cc9a5c9d74ceba84ba421",
+    "MANIFEST.sha256": "d73f4c726b8031dcccd7660c440f38f8d0377f475169ccf6089f3984a20fc765",
+    "PROTOCOL.md": "6d5b7814965c7a4c9089b4c0bfd41a3641978f221f2adb8aed5afb150c11444c"
+  },
+  "resource": {
+    "max_rss_bytes": 8589934592,
+    "max_seconds": 28800,
+    "stage_seconds": {
+      "demos": 180,
+      "external": 240,
+      "federation": 200,
+      "language": 1600,
+      "legacy": 240,
+      "native": 180,
+      "physical": 750,
+      "replay": 100,
+      "security": 120,
+      "simulation": 500,
+      "worlds": 260
+    }
+  },
+  "simulation": {
+    "calibration_records": [
+      55000,
+      550000
+    ],
+    "holdout_records": 220000,
+    "max_sources": 100000,
+    "max_structures": 1000000,
+    "sizes": [
+      1000000000000,
+      10000000000000,
+      100000000000000,
+      1000000000000000,
+      10000000000000000,
+      100000000000000000,
+      1000000000000000000
+    ]
+  },
+  "stat": {
+    "paired_bootstrap": 10000,
+    "seed": 91271,
+    "units": "world; language phrase-family sensitivity"
+  },
+  "threshold": {
+    "cost_reduction": 0.9,
+    "coverage_nominal": 0.9,
+    "demonstrations": 3,
+    "full_vectorization": 0,
+    "global_precision": 0.99,
+    "holdout_relative_error": 0.3,
+    "min_practical_cost_reduction": 0.2,
+    "min_practical_f1_delta": 0.05,
+    "physical_databases": 500,
+    "physical_layer_p95_end_ratio": 2,
+    "precision_nominal": 0.99,
+    "precision_relations": 0.99,
+    "simulated_bytes": 1000000000000000000,
+    "traceability": 1,
+    "unauthorized_disclosures": 0
+  },
+  "worlds": {
+    "development": [
+      91,
+      92
+    ],
+    "replay": [
+      101
+    ],
+    "reserved": [
+      101,
+      103,
+      109,
+      113,
+      127,
+      131
+    ]
+  }
+}

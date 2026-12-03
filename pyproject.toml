@@ -15,7 +15,7 @@ dependencies = ["duckdb==1.4.4", "psycopg[binary]==3.2.13"]
 
 [project.urls]
 Repository = "https://github.com/alessiomattoccia1-sys/universal-database-layer"
-Paper = "https://github.com/alessiomattoccia1-sys/universal-database-layer/blob/main/paper/UDL_articolo_scientifico_v1.3.pdf"
+Paper = "https://github.com/alessiomattoccia1-sys/universal-database-layer/blob/udl-manuscript-v1.5/paper/v1.5/UDL_articolo_scientifico_v1.5.pdf"
 
 [tool.setuptools]
 package-dir = {"" = "udl/code"}

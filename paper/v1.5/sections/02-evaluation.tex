@@ -1,0 +1,116 @@
+\section{Experimental Methodology}\label{sec:method}
+\subsection{Host, software, budgets and artifact identity}
+The experiment ran on one arm64 Mac mini (\texttt{Macmini9,1}, Apple M1 with eight CPU cores and 16 GiB RAM), macOS 27.0 build 26A428, and an external SSD. Native runs used Python 3.12.14, SQLite 3.53.4, DuckDB 1.4.4 and its SQLite scanner, PostgreSQL 18.7 on a dedicated local Unix socket, and psycopg 3.2.13. Parquet and JSON were read through DuckDB. The historical replay used DuckDB 2.0.0 after the first attempt encountered a recorded file-format incompatibility. The language arm used llama.cpp 0.8.0, build 11960, commit \texttt{8642541b2}, and Qwen2.5 3B Instruct GGUF Q4 K M \cite{qwen,qwencard}. The F1 budget was eight hours and 8 GiB sampled aggregate RSS per process tree, with tighter per-stage time limits. Wall time and process-tree RSS are distinct from system-wide memory or device load.
+
+\subsection{Development, reserved worlds and oracles}
+Worlds 91 and 92 formed the development set. The reserved worlds were 101, 103, 109, 113, 127 and 131, with 24 structured requests per world per configuration B, C and D. They have declared relations derived from a common business topology. A runs four common explicit SQL queries per reserved world. Query outputs were evaluated against an independently computed arithmetic oracle. The physical checks used known key shifts and expected row count and payload-length sum in the measurement harness. The file-access probes concern separately stored GOLD files. External oracles are specified in Section~\ref{sec:external}. The language annotations supply independently stored intentions and expected outcomes for the generated question bank. They are fixture annotations, without a human agreement or linguistic representativeness study.
+
+F1 froze the code, worlds, language settings, oracles and thresholds before reserved execution. Scoring and audit ran outside the worker. Four real protected reference paths were probed in each of the ten modern reserved phases with a result file and were denied by macOS confinement. This verifies the recorded file-access boundary. The execution ledger kept eleven initial phase outcomes, including the failed historical launch. A separate compatible-runtime historical replay used the original code and world. The post hoc analysis in this editorial release reads only existing records.
+
+\subsection{Metrics and dependent samples}
+A definitive output is an observed \texttt{OK} status. A correct definitive output matches the reference status and value. Nominal precision restricts the denominator to definitive outputs on expected-informative cases. Nominal coverage divides correct informative responses by all expected-informative cases. Expected abstention requires exact agreement with a non-informative oracle disposition, including its type. Operator outcomes and model errors stay in the reported denominators. Trace completeness is a field-presence check on proof, trace, origin and version. It supplies no semantic-accuracy guarantee.
+
+For sample size $n$ and probability $p$, the frozen quantile selects the zero-indexed order statistic at \texttt{round}$( (n-1)p )$, using Python's rounding rule. The p50 for each volume scan is the middle of its three recorded source-time totals. A post hoc interquartile range uses the same quantile convention. It describes variation across consecutive queries within one run. It gives no interval for a population scaling law. Keys share files, layer instances and caches. Host cache state was not separately controlled or profiled.
+
+The unit of the paired comparison is the reserved world. For six world-level C-minus-D nominal coverage differences, the archived bootstrap uses 10,000 resamples of six worlds with replacement, seed 91271. Synthetic worlds share a generative topology, so this is a descriptive paired analysis. The 300 language requests belong to 25 agent-authored formulation families with twelve instances each. They reuse the reserved worlds. The observational units in the language and structured cohorts therefore cannot be combined as independent draws.
+
+\subsection{Reproducibility boundary}
+The representative same-host replay covered world 101 for C and D, 24 requests per method. Its equality check compared status, value and path list keyed by world, method and request ID. It matched 48/48 tuples on these fields. Timing, proof-byte equality and the language arm were outside this replay. The compatible-runtime legacy run is a different cohort with a different endpoint (Section~\ref{sec:dbp}). The full digest chain, scripts and custody limits are in Section~\ref{sec:artifacts}. Offline manuscript compilation checks the source package. The replay checks local result reproducibility. Independent scientific replication is pending.
+
+\section{Physical Scalability}\label{sec:physical}
+ME01 varies three axes in different fixture groups. The volume group varies row count and stored file length (\texttt{stat} size) with a single declared usable route. The source-count group places 32, 100, 350, 500 or 1,000 physical SQLite databases in the catalog. One source is admitted and queried per block. The remaining descriptors stay in candidate state. The 1,000 files have eight distinct content digests from the periodic fixture generator, with 125 files per digest. The depth group varies route length over two, four and seven edges in each of C and D. These are separate comparisons. The largest catalog and largest file are different experimental conditions.
+
+\begin{table}[tbp]\centering
+\caption{Physical volume axis, frozen endpoints. Each file has 72 sequential point queries and three scans. File bytes describe stored size. Scan latency is source-side p50 from summed connector intervals. Source: primary physical trace and C06--C09 in the claim matrix.}\label{tab:volume}
+\small\begin{tabular}{@{}rrrrr@{}}\toprule
+Rows & Stored bytes & Lookup layer p95 & Lookup wall p95 & Scan p50\\
+ & & (ms) & (ms) & (s)\\ \midrule
+55,000    & 113,860,608    & 0.355 & 0.587 & 0.096\\
+220,000   & 455,647,232    & 0.283 & 0.335 & 0.391\\
+550,000   & 1,139,236,864  & 0.251 & 0.310 & 0.991\\
+5,500,000 & 11,394,953,216 & 0.267 & 0.361 & 34.253\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Volume axis and H1 decision}
+Table~\ref{tab:volume} reports the complete four-size sweep. The volume ratio computed from stored bytes is 100.078099. The end-point residual ratio from the unrounded p95 values is 0.751408, below the frozen ceiling in Equation~\ref{eq:criterion}. The typed-query wall p95 ratio is 0.614696. The data support limited observed sensitivity in this setup. Neither the order of the four observed p95s nor their decrease is a causal estimate that adding data accelerates the layer. The fixture has indexed tenant and key access, fixed routing and tiny results. The campaign did not estimate a complexity exponent or repeat volumes across independent hosts or random independent physical realizations.
+
+Figure~\ref{fig:lookup} shows the two p95 series and post hoc dispersion for the residual. The smallest file had a layer residual Q25/median/Q75 of approximately 0.241/0.246/0.256 ms. The largest had 0.241/0.244/0.250 ms. Raw per-query time, connector time and derived residual remain recoverable in the supplement. No independence or confidence-level interpretation is attached to these ranges.
+
+\figfull{04-lookup}{Physical indexed lookups. The horizontal axis is decimal stored GB on a log scale. Markers show the two frozen p95 series. The thin vertical marks show post hoc Q25--Q75 for the residual, with a median mark. There are 72 ordered lookups per volume on a shared fixture and layer. Source: physical trace and supplementary physical reanalysis, C06 and C09.}{lookup}
+
+\subsection{Scans, source count and depth}
+The scan computes row count and payload-length sum. Its source-side median increases 356.026-fold from the smallest to largest file. The observed triplets at the extremes in run order were approximately $(0.330,0.095,0.096)$ s and $(38.852,34.253,33.261)$ s. The first run was slower in each block. Cache and startup effects cannot be separated from these logs. With three scans per size the appropriate display is the full observations and their median (Figure~\ref{fig:scans}). The reported factor is a property of the trace, with no transfer-bandwidth estimate for an unrelated workload.
+
+\figfull{05-scans}{Physical scans. Log axes show stored decimal GB and measured summed connector seconds. Small marks show all three observations per volume and the line connects their medians. These medians are distinct from the p95 point metrics. Source: physical trace, C07.}{scans}
+
+Across groups the exact checks were 180 catalog-axis lookups, 288 volume-axis lookups, 144 depth-axis lookups and 12 volume-axis scans, all correct. The total 612/612 pools three configurations of the experimental design, and 12/12 is a different query class. The 1,000-file fixture contained 20,480,000 aggregate file bytes. All 36 point requests produced exactly 36 traced source reads, all from the same admitted file, and 417 logical result bytes. Candidates increase catalog pressure, while the declared topology has one usable edge in the source-count axis. Scan-based ingestion of all 1,000 databases is outside the experiment. Figure~\ref{fig:catalog} separates descriptor admission from recurring point time. The admission timer excludes descriptor construction, filesystem size inventory, and persistence or index initialization. Width, join fan-out, relationship density and simultaneous WAN access were not crossed factorially against these dimensions.
+
+\figfull{06-catalog}{Physical catalog axis. The count is of file descriptors, with one file queried per block. The panels show descriptor admission time and the recurring lookup p95 residual in separate units. There are 36 lookups per count. Source: physical trace, C08.}{catalog}
+
+\section{Exabyte-Scale Simulation}\label{sec:sim}
+\subsection{Three scenario families}
+Twenty-one scenarios combine seven settings per family. A varies volume from 1 TB to 1 EB at 32 virtual sources, 320 structures and a two-edge route. B holds volume at 1 PB while scaling sources and descriptors. C varies volume and topology together, reaching 1 EB, 100,000 virtual sources and one million descriptors. Its depth reaches seven and its largest case introduces 108 competing declared branches. These branches do not yield alternative productive routes in the tested task. At each setting the actual layer iterates the virtual catalog, processes admission and index construction, then plans and executes the virtual source contract. The 21 point outcomes match the deterministic scenario oracle. This verifies the grid's expected calculations under its supplied topology.
+
+The generator partitions total bytes equally among virtual sources, uses a 1,800-byte row assumption, caps partitions at 100,000 and targets roughly five million rows per partition. A source may be indexed or fall back to an effective shard scan. Service-time estimates apply an edge skew multiplier and a result-transfer term based on 250 MB/s. A capacity of four connections is recorded as a model parameter. The actual caller is serial, so this does not measure contention, queueing or throughput. The virtual call returns its modeled cost without imposing a corresponding sleep. Logical modeled read bytes are separate from physical file bytes and logical serialized result sizes.
+
+\subsection{Fit and local holdout}
+The simulator fits the source-side medians at 55,000 and 550,000 rows. The 220,000-row file (455,647,232 bytes) is the held-out physical size. For an indexed source the scale-sensitive term is a logarithm of relative indexed bytes with coefficient $\beta$. The unconstrained two-point estimate was about $-9.77\times10^{-7}$ seconds per natural-log byte ratio. The frozen model imposes $\beta=\max(0,\hat{\beta})$, hence $\beta=0$. The modeled indexed point term is therefore flat with respect to that variable, apart from edge and transfer factors. This clipping makes the indexed lookup projection flat in the volume term by construction. The single intermediate holdout checks local interpolation between calibration sizes. It supplies no external calibration of the indexed slope or of service-time extrapolations to a logical exabyte. For a relevant source scan, the model uses a fixed term and linear bytes/rate, with an estimated rate of 1.146 GB/s and a fixed term truncated at zero.
+
+\begin{table}[tbp]\centering
+\caption{Local physical holdout for the simulated source-time model. Errors use $|\mathrm{predicted}-\mathrm{measured}|/\mathrm{measured}$. These are source medians, with no external exabyte holdout. Source: simulation trace calibration, C11.}\label{tab:holdout}
+\small\begin{tabular}{@{}lrrr@{}}\toprule
+Endpoint & Measured & Predicted & Relative error\\\midrule
+Indexed lookup & 18.46 $\mu$s & 20.42 $\mu$s & 10.61\%\\
+Scan & 0.39149 s & 0.39745 s & 1.52\%\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Measured work, modeled service and sensitivity}
+Figure~\ref{fig:simulation} labels the machine timing of catalog inventory/build and modeled source times separately. At C's maximum case, measured inventory/build took 0.9184 s and point execution in the virtual harness took 1.144 ms. The summed modeled point-route source service time was about 9.945 s, dominated by an unindexed edge. These are separate quantities. Neither gives the elapsed time for an actual exabyte infrastructure. Comparable settings can have similar measured orchestration and radically different modeled source service costs.
+
+The formula gives an analytic sensitivity observation. A positive indexed coefficient would add a logarithmic term per indexed access and would change the point projection for large indexed partitions. An unindexed edge can dominate after a topology change even at fixed catalog-computation cost. Increasing modeled bandwidth only reduces the result-transfer term, while changed skew affects all edge service terms that it multiplies. These implications are deductions from the archived equations. No new simulation is used to validate assumptions beyond the local holdout.
+
+\figfull{07-simulation}{Maximum settings of the three simulated families. Left panel shows measured inventory/build seconds on the host. Right panel shows summed modeled point-route service seconds, on a log axis. A and C reach 1 EB and B holds at 1 PB. Both panels describe the virtual harness, with measured versus modeled quantities labeled explicitly. Source: 21 archived scenarios, C10--C12.}{simulation}
+
+\section{Heterogeneous Interoperability}\label{sec:interop}
+The confirmed read path used three database engines. SQLite supported the CRM, MES and PLM portions of the bench and the separate local revision check. DuckDB supported ERP and delivery reads and executed the Parquet warehouse and JSON quality adapters. PostgreSQL supplied the SCM stage over its Unix socket. These roles refer to synthetic logical sources. Two additional access modes are formats read through a database engine. Their connector availability is not an increase in the database engine count.
+
+For the D structured endpoint, recorded trace calls numbered 168 SQLite, 96 DuckDB, 96 PostgreSQL, 72 Parquet and 72 JSON. Tests exercised selection predicates, key propagation, provenance fields and declared schema validation over these local paths. Parquet and JSON are read paths. Update and revision evidence is restricted to SQLite. New-engine onboarding without mappings, native and cross-connector authorization semantics, remote concurrency, network failure behavior and multiple geographic regions remain unqualified.
+
+\section{Natural-Language Interface}\label{sec:nl}
+\subsection{Frozen model, prompt and grammar}
+The Qwen2.5 3B Instruct Q4 K M model ran locally, at temperature zero, seed 9021, with at most 108 generated tokens. The pinned invocation used one slot, a 1,536-token context, four generation and four batch threads, and the archived GPU-layer setting of 99. The server bound to the loopback address, and the HTTP client used a 22-second request timeout. The prompt asks for a JSON intention and instructs the model to emit neither an answer, SQL nor a permission decision. It gives domain roles and aliases, default day 20, and examples for point, count, ambiguous origin and missing selector. The schema requires precisely \texttt{op}, \texttt{start}, \texttt{target}, \texttt{keys}, and \texttt{day}, with fixed operation and role lists. Validator limits include eight integer selectors and a bounded effective day. The prompt and configuration are in the artifact supplement. Authorization proceeds from caller context.
+
+\subsection{Outcome accuracy and error analysis}
+\begin{table}[tbp]\centering
+\caption{Language-stage outcomes. Counts use distinct denominators as stated. Correct conditional outcome includes exact non-informative dispositions. Source: language trace and separate oracle, C13--C16.}\label{tab:nl}
+\small\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+Measure & Result\\\midrule
+Correct intention label & 228/300\\
+Exact complete IR & 211/300\\
+Correct conditional outcome given exact complete IR & 211/211\\
+Correct definitive outputs & 155/191 (81.15\%)\\
+Incorrect definitive outputs & 36/191\\
+Nominal informative coverage & 155/216 (71.76\%)\\
+Exact expected abstentions & 73\\
+Recorded model errors & 33\\
+p95 end-to-end latency & 1.067 s\\
+\bottomrule\end{tabularx}\end{table}
+
+Intention scoring checks the operation and source/destination roles, with expected missing and ambiguous operations scored by operation. Plan scoring additionally compares keys and day and requires all five fields. Outcome scoring compares status and value. The 211 exact plans led to 155 informative successes and 56 correct non-informative outcomes. An additional 17 correctly ambiguous dispositions came from a non-exact full IR. An exact abstention is a successful decision to withhold an answer. It is outside informative-answer counts.
+
+Of 191 definitive outputs, 36 were incorrect. Post hoc comparison of retained intention fields against the oracle associates 24 of those with a target-role mismatch and 12 with a start-role mismatch. They are concentrated in three 12-instance formulation families. Across all emitted plans, field mismatch flags are 25 for target, 20 for start, 18 for keys, three for operation and zero for day. Flags may overlap. The 33 \texttt{MODEL\_ERROR} rows retained the class \texttt{ValueError}. Twenty-five were expected informative and eight were expected denied. The trace lacks finer exception detail adequate to distinguish parsing, schema-validation and other value failures.
+
+The 267 records retaining per-request usage report 91,931 server tokens. Each of the 33 model-error rows lacks that field, so the sum covers only records with retained usage. The p95 end-to-end latency was approximately 1.067 s. Among 36 guest-context questions, 26 were denied, eight recorded model errors and two recorded missing intent. No guest case generated a protected read trace. These results concern a constrained vocabulary and dependent, agent-generated formulations. Table~\ref{tab:nl-matrix} reports the post hoc outcome matrix. The companion family diagnostic resolves outcomes by all 25 formulation groups. Precision and coverage failed their frozen targets. Figure~\ref{fig:language} separates definitive output quality from other statuses.
+
+\begin{table}[tbp]\centering
+\caption{Post hoc outcome matrix over the 300 archived language requests. Rows are reference statuses. The two definitive columns distinguish correctness of values within observed \texttt{OK}. Source: frozen language traces and independent reference labels; C13--C16.}\label{tab:nl-matrix}
+\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Reference & Exact OK & Wrong OK & Ambiguous & Denied & Missing & Unknown & Model error \\\midrule
+OK & 155 & 36 & 0 & 0 & 0 & 0 & 25 \\
+Ambiguous & 0 & 0 & 23 & 0 & 0 & 1 & 0 \\
+Denied & 0 & 0 & 0 & 26 & 2 & 0 & 8 \\
+Missing & 0 & 0 & 0 & 0 & 24 & 0 & 0 \\\bottomrule
+\end{tabular}\end{table}
+
+\figfull{10-language}{Recorded outcomes for 300 language requests. The 191 definitive outcomes are separated into 155 correct and 36 incorrect. Other bars are observable dispositions regardless of their oracle match. The 73 exact expected abstentions use the oracle comparison, rather than a sum of all non-definitive statuses. Source: language trace and separate oracle, C13--C16.}{language}
+

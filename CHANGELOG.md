@@ -1,5 +1,11 @@
 # Changelog
 
+## Scientific article v1.5
+
+- Cite the published Mobile Graphs formal model and distinguish it from the frozen ME01 implementation and evidence.
+- Use descriptive module and campaign labels, preserve the original revision hashes, and provide a version-specific article source archive.
+- Preserve the Research Edition software version 1.0.0, experimental results and historical publication files.
+
 ## Scientific article v1.3
 
 - Add a clickable corresponding-author email to the first page and update the PDF metadata and preferred citation. Preserve the scientific content and retain the v1.2 archive.
